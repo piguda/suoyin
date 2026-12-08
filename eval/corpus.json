@@ -1,0 +1,24 @@
+{
+  "note": "显式文件清单，避免同名的 .md/.docx 双份把召回算坏（命中孪生文件会记成未命中）。",
+  "paths": [
+    "E:\\ai工作区\\aurelia\\work\\docs\\AURELIA_Development_Documentation\\00_开发交付包总说明.docx",
+    "E:\\ai工作区\\aurelia\\work\\docs\\AURELIA_Development_Documentation\\01_产品需求规格书_PRD.docx",
+    "E:\\ai工作区\\aurelia\\work\\docs\\AURELIA_Development_Documentation\\02_UX与界面规格.docx",
+    "E:\\ai工作区\\aurelia\\work\\docs\\AURELIA_Development_Documentation\\03_系统架构与技术决策.docx",
+    "E:\\ai工作区\\aurelia\\work\\docs\\AURELIA_Development_Documentation\\04_数据模型与API合约.docx",
+    "E:\\ai工作区\\aurelia\\work\\docs\\AURELIA_Development_Documentation\\05_AI_Agent与音乐工作流.docx",
+    "E:\\ai工作区\\aurelia\\work\\docs\\AURELIA_Development_Documentation\\06_测试与验收计划.docx",
+    "E:\\ai工作区\\aurelia\\work\\docs\\AURELIA_Development_Documentation\\07_交付路线图与工程任务拆分.docx",
+    "E:\\ai工作区\\aurelia\\work\\docs\\AURELIA_Development_Documentation\\08_安全版权与运营基线.docx",
+    "E:\\ai工作区\\剪切历史板\\README.md",
+    "E:\\ai工作区\\剪切历史板\\src\\HistoryStore.cs",
+    "E:\\ai工作区\\剪切历史板\\src\\ClipboardWatcher.cs",
+    "E:\\ai工作区\\剪切历史板\\src\\AutoStart.cs",
+    "E:\\ai工作区\\剪切历史板\\src\\TextDetailForm.cs",
+    "E:\\ai工作区\\剪切历史板\\src\\SettingsForm.cs",
+    "E:\\ai工作区\\剪切历史板\\src\\SearchPanel.cs",
+    "E:\\ai工作区\\剪切历史板\\src\\Theme.cs",
+    "E:\\ai工作区\\剪切历史板\\src\\GlassSurface.cs",
+    "samples"
+  ]
+}

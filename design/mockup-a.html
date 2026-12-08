@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>mockup-a · 全局热键浮窗</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  display:grid;place-items:center;
+  background:radial-gradient(90% 70% at 25% 8%, #232c3b 0%, #10141b 45%, #07090d 100%);
+  font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+  color:#e9ecf1;
+}
+.win{
+  width:768px;border-radius:20px;overflow:hidden;
+  background:linear-gradient(180deg, rgba(24,28,36,.97), rgba(15,18,24,.98));
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:0 50px 100px -20px rgba(0,0,0,.85), 0 0 0 1px rgba(0,0,0,.45), 0 1px 0 rgba(255,255,255,.06) inset;
+}
+.search{display:flex;align-items:center;gap:14px;height:70px;padding:0 22px;border-bottom:1px solid rgba(255,255,255,.06)}
+.search>svg{color:#6d7686;flex:none}
+.query{font-size:18px;letter-spacing:.2px;color:#f2f5f8;white-space:nowrap}
+.caret{display:inline-block;width:2px;height:20px;background:#5eead4;margin-left:2px;vertical-align:-3px;border-radius:1px}
+.meta{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:#8b94a3;white-space:nowrap}
+.dot{width:6px;height:6px;border-radius:50%;background:#5eead4;box-shadow:0 0 8px rgba(94,234,212,.85)}
+.list{padding:8px 0 10px}
+.row{display:grid;grid-template-columns:34px 1fr 46px;gap:14px;align-items:start;padding:12px 22px;position:relative}
+.row.sel{background:linear-gradient(90deg, rgba(94,234,212,.10), rgba(94,234,212,.02) 70%, transparent)}
+.row.sel::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:#5eead4}
+.tile{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font:600 10.5px/1 "Cascadia Code",Consolas,monospace;letter-spacing:.4px;margin-top:2px}
+.py{background:rgba(94,234,212,.12);color:#7ff0da}
+.txt{background:rgba(148,163,184,.14);color:#b9c2d0}
+.md{background:rgba(148,163,184,.14);color:#c3cad5}
+.png{background:rgba(240,180,90,.14);color:#f2c078}
+.title{font-size:14.5px;font-weight:600;color:#f2f5f8;display:flex;align-items:baseline;gap:8px}
+.tag{font-size:11px;font-weight:400;color:#7d8797}
+.path{font-size:11.5px;color:#7d8797;margin-top:3px;font-family:"Cascadia Code",Consolas,monospace}
+.snippet{font-size:12.5px;color:#a4adbb;margin-top:5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+mark{background:rgba(94,234,212,.16);color:#bff7ec;border-radius:3px;padding:0 2px}
+.score{font:500 12px "Cascadia Code",Consolas,monospace;color:#5f6878;margin-top:5px;text-align:right}
+.row.sel .score{color:#5eead4}
+.foot{display:flex;align-items:center;height:46px;padding:0 20px;border-top:1px solid rgba(255,255,255,.06);font-size:11.5px;color:#7d8797;gap:16px}
+kbd{font:500 10.5px "Cascadia Code",Consolas,monospace;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);border-bottom-color:rgba(0,0,0,.4);border-radius:5px;padding:2px 5px;color:#c3cad5}
+.hint{display:flex;align-items:center;gap:6px}
+.right{margin-left:auto;color:#5f6878}
+</style>
+</head>
+<body>
+<div class="win">
+  <div class="search">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+    <div class="query">二维码 静区 脚本<span class="caret"></span></div>
+    <div class="meta"><span class="dot"></span>本地索引 · 12,847 个文件</div>
+  </div>
+  <div class="list">
+    <div class="row sel">
+      <div class="tile py">PY</div>
+      <div>
+        <div class="title">make_card.py <span class="tag">Python</span></div>
+        <div class="path">E:\ai工作区\剪切历史板\share</div>
+        <div class="snippet">生成 1080×1440 分享卡片；<mark>二维码</mark>按模块整数倍渲染，保证<mark>静区</mark> ≥ 4 模块…</div>
+      </div>
+      <div class="score">0.93</div>
+    </div>
+    <div class="row">
+      <div class="tile txt">TXT</div>
+      <div>
+        <div class="title">当前链接.txt <span class="tag">纯文本</span></div>
+        <div class="path">E:\ai工作区\剪切历史板\share</div>
+        <div class="snippet">https://gofile.io/d/Zif4M5xn · 写入时去 BOM，读取时 lstrip…</div>
+      </div>
+      <div class="score">0.87</div>
+    </div>
+    <div class="row">
+      <div class="tile md">MD</div>
+      <div>
+        <div class="title">二维码踩坑.md <span class="tag">Markdown</span></div>
+        <div class="path">E:\ai工作区\剪切历史板\notes</div>
+        <div class="snippet"><mark>BOM</mark> 会被编进<mark>二维码</mark>导致扫不出；Set-Content 需用 UTF8NoBOM…</div>
+      </div>
+      <div class="score">0.84</div>
+    </div>
+    <div class="row">
+      <div class="tile py">PY</div>
+      <div>
+        <div class="title">qr_upload.py <span class="tag">Python</span></div>
+        <div class="path">E:\ai工作区\剪切历史板\tools</div>
+        <div class="snippet">上传构建产物到 gofile，回写当前链接.txt；<mark>脚本</mark>支持断点重试</div>
+      </div>
+      <div class="score">0.72</div>
+    </div>
+    <div class="row">
+      <div class="tile png">PNG</div>
+      <div>
+        <div class="title">二维码.png <span class="tag">图像</span></div>
+        <div class="path">E:\ai工作区\剪切历史板\share</div>
+        <div class="snippet">1080×1080 · 12-06 22:41 更新 · 分享卡片用</div>
+      </div>
+      <div class="score">0.66</div>
+    </div>
+  </div>
+  <div class="foot">
+    <span class="hint"><kbd>↑</kbd><kbd>↓</kbd>选择</span>
+    <span class="hint"><kbd>↵</kbd>打开</span>
+    <span class="hint"><kbd>Tab</kbd>预览</span>
+    <span class="hint"><kbd>Esc</kbd>关闭</span>
+    <span class="right">Ctrl Shift Space 全局唤起 · 完全离线</span>
+  </div>
+</div>
+</body>
+</html>

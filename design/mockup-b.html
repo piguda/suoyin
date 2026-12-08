@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>mockup-b · 主窗口</title>
+<style>
+:root{
+  --bg:#e9e6de; --win:#fbfaf6; --side:#f5f4ef; --line:#e7e4da; --text:#1a1b1e;
+  --sub:#6f7277; --faint:#9a9c9f; --accent:#0e7c66; --accent-soft:#dff3ec;
+  --mark:#c9ecdf; --code:#f4f2ec;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  display:grid;place-items:center;
+  background:radial-gradient(120% 100% at 15% 0%, #f7f6f1 0%, #e6e3da 45%, #dcd8cd 100%);
+  font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--text);
+}
+.win{width:1280px;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;
+  background:var(--win);border:1px solid #d9d5ca;
+  box-shadow:0 40px 90px -30px rgba(60,50,30,.45), 0 1px 0 #fff inset;}
+.titlebar{height:40px;display:flex;align-items:center;gap:10px;padding:0 16px;background:var(--win);border-bottom:1px solid var(--line);flex:none}
+.logo{width:18px;height:18px;border-radius:5px;background:linear-gradient(145deg,#14957b,#0a5f4d);display:grid;place-items:center;color:#fff;font:700 10px/1 "Microsoft YaHei UI";}
+.appname{font-size:12.5px;font-weight:600;letter-spacing:.2px}
+.appsub{font-size:11px;color:var(--faint)}
+.wbtns{margin-left:auto;display:flex;gap:2px}
+.wbtn{width:36px;height:28px;display:grid;place-items:center;border-radius:6px;color:#77786f}
+.wbtn svg{width:10px;height:10px}
+.body{flex:1;display:flex;min-height:0}
+.side{width:236px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:14px 12px;display:flex;flex-direction:column}
+.nav{display:flex;align-items:center;gap:9px;height:34px;padding:0 10px;border-radius:8px;font-size:12.5px;color:var(--sub)}
+.nav svg{width:15px;height:15px;flex:none}
+.nav.on{background:var(--accent-soft);color:#0a5f4d;font-weight:600}
+.grp{margin:16px 10px 6px;font-size:10.5px;letter-spacing:1px;color:var(--faint)}
+.item{display:flex;align-items:center;gap:8px;height:28px;padding:0 10px;border-radius:7px;font-size:12px;color:#52545a}
+.item .name{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.item .cnt{margin-left:auto;font-size:10.5px;color:var(--faint);font-family:"Cascadia Code",Consolas,monospace}
+.item svg{width:13px;height:13px;flex:none;color:#8b8d86}
+.sidefoot{margin-top:auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.sidefoot .big{font-size:13px;font-weight:600}
+.sidefoot .small{font-size:10.5px;color:var(--faint);margin-top:3px}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.head{padding:16px 20px 10px;flex:none}
+.searchbox{height:44px;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 14px;box-shadow:0 1px 2px rgba(30,25,10,.04)}
+.searchbox svg{color:#8b8d86;flex:none}
+.q{font-size:14.5px;color:#2b2c2f;white-space:nowrap}
+.q .caret{display:inline-block;width:2px;height:18px;background:var(--accent);margin-left:2px;vertical-align:-3px}
+.kbd{margin-left:auto;font:500 10.5px "Cascadia Code",Consolas,monospace;color:#8b8d86;background:#f4f3ee;border:1px solid var(--line);border-radius:5px;padding:2px 6px}
+.chips{display:flex;gap:8px;margin-top:12px}
+.chip{height:26px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:11.5px;color:var(--sub);display:flex;align-items:center}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:500}
+.content{flex:1;display:flex;min-height:0;border-top:1px solid var(--line)}
+.results{flex:1;min-width:0;overflow:hidden;padding:6px 0}
+.row{display:grid;grid-template-columns:32px 1fr auto;gap:12px;padding:11px 20px;position:relative}
+.row.sel{background:#edf7f1}
+.row.sel::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--accent)}
+.tile{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font:600 10px/1 "Cascadia Code",Consolas,monospace;margin-top:1px}
+.py{background:#ddf2ea;color:#0c6b58}
+.txt{background:#eceade;color:#74725c}
+.md{background:#f0e7da;color:#8a6135}
+.png{background:#f8ead7;color:#a16207}
+.tt{font-size:13.5px;font-weight:600;display:flex;align-items:baseline;gap:8px}
+.tt .tag{font-size:10.5px;font-weight:400;color:var(--faint)}
+.pp{font-size:11px;color:var(--faint);margin-top:2px;font-family:"Cascadia Code",Consolas,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ss{font-size:12px;color:#666a63;margin-top:4px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+mark{background:var(--mark);color:#075e4b;border-radius:2px;padding:0 1px}
+.sc{font:500 11.5px "Cascadia Code",Consolas,monospace;color:#a3a59c;margin-top:3px;text-align:right}
+.row.sel .sc{color:var(--accent)}
+.preview{width:400px;flex:none;border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:#fdfcf9}
+.pvhead{padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+.pvtitle{font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}
+.pvpath{font-size:10.5px;color:var(--faint);margin-top:3px;font-family:"Cascadia Code",Consolas,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pvbtns{display:flex;gap:8px;margin-top:10px}
+.btn{height:28px;padding:0 11px;border-radius:7px;font-size:11.5px;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:#4a4c50}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:500}
+.code{margin:12px 16px 0;border:1px solid var(--line);border-radius:10px;background:var(--code);padding:10px 0;overflow:hidden}
+.line{display:flex;font:11.5px/1.75 "Cascadia Code",Consolas,monospace;color:#4b4d47;white-space:pre}
+.line .ln{width:34px;flex:none;text-align:right;padding-right:10px;color:#b4b1a6;user-select:none}
+.line .cd{padding-right:12px}
+.line.hi{background:#e3f3ec;box-shadow:inset 2px 0 0 var(--accent)}
+.line.hi .ln{color:#7a9c90}
+.pvmeta{padding:12px 16px;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;border-top:1px solid var(--line);margin-top:12px}
+.mlabel{font-size:10.5px;color:var(--faint)}
+.mvalue{font-size:12px;color:#3c3e42;margin-top:1px}
+.pvfoot{margin-top:auto;padding:10px 16px;border-top:1px solid var(--line);font-size:10.5px;color:var(--faint);display:flex;align-items:center;gap:6px}
+.lock{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="win">
+  <div class="titlebar">
+    <div class="logo">索</div>
+    <div class="appname">索引本</div>
+    <div class="appsub">本地文件语义搜索</div>
+    <div class="wbtns">
+      <div class="wbtn"><svg viewBox="0 0 10 10"><path d="M2 5h6" stroke="currentColor" stroke-width="1.2"/></svg></div>
+      <div class="wbtn"><svg viewBox="0 0 10 10"><rect x="2" y="2" width="6" height="6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></div>
+      <div class="wbtn"><svg viewBox="0 0 10 10"><path d="M2 2l6 6M8 2l-6 6" stroke="currentColor" stroke-width="1.2"/></svg></div>
+    </div>
+  </div>
+  <div class="body">
+    <div class="side">
+      <div class="nav on">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        搜索
+      </div>
+      <div class="nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/></svg>
+        最近
+      </div>
+      <div class="nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.4 7.2 18.9l.9-5.4L4.2 9.7l5.4-.8z"/></svg>
+        收藏
+      </div>
+      <div class="grp">类型</div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></svg><span class="name">全部文件</span><span class="cnt">96.4k</span></div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><span class="name">文档</span><span class="cnt">41.2k</span></div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6l-4 6 4 6M16 6l4 6-4 6"/></svg><span class="name">代码</span><span class="cnt">18.7k</span></div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4 17l5-4 4 3 3-2 4 3"/></svg><span class="name">图片</span><span class="cnt">8.3k</span></div>
+      <div class="grp">目录</div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></svg><span class="name">E:\ai工作区</span><span class="cnt">8.2k</span></div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></svg><span class="name">E:\文档</span><span class="cnt">41.3k</span></div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></svg><span class="name">D:\下载</span><span class="cnt">2.1k</span></div>
+      <div class="sidefoot">
+        <div class="big">128,430 段已索引</div>
+        <div class="small">约 412 MB · 2 分钟前更新</div>
+      </div>
+    </div>
+    <div class="main">
+      <div class="head">
+        <div class="searchbox">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+          <div class="q">改 BOM 的二维码脚本<span class="caret"></span></div>
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="chips">
+          <div class="chip on">全部</div>
+          <div class="chip">代码</div>
+          <div class="chip">文档</div>
+          <div class="chip">图片</div>
+          <div class="chip">近 30 天</div>
+        </div>
+      </div>
+      <div class="content">
+        <div class="results">
+          <div class="row sel">
+            <div class="tile py">PY</div>
+            <div>
+              <div class="tt">make_card.py <span class="tag">Python</span></div>
+              <div class="pp">E:\ai工作区\剪切历史板\share\make_card.py</div>
+              <div class="ss">生成分享卡片；<mark>二维码</mark>按模块整数倍渲染保证静区 ≥ 4 模块，链接读取前 <mark>lstrip</mark> 去 <mark>BOM</mark>…</div>
+            </div>
+            <div class="sc">0.93</div>
+          </div>
+          <div class="row">
+            <div class="tile txt">TXT</div>
+            <div>
+              <div class="tt">当前链接.txt <span class="tag">纯文本</span></div>
+              <div class="pp">E:\ai工作区\剪切历史板\share\当前链接.txt</div>
+              <div class="ss">https://gofile.io/d/Zif4M5xn · 无 BOM 写入，避免二维码内容被污染</div>
+            </div>
+            <div class="sc">0.86</div>
+          </div>
+          <div class="row">
+            <div class="tile md">MD</div>
+            <div>
+              <div class="tt">二维码踩坑.md <span class="tag">Markdown</span></div>
+              <div class="pp">E:\ai工作区\剪切历史板\notes\二维码踩坑.md</div>
+              <div class="ss"><mark>BOM</mark> 会被编进<mark>二维码</mark>导致扫不出；Set-Content 需 UTF8NoBOM，脚本里再兜底…</div>
+            </div>
+            <div class="sc">0.82</div>
+          </div>
+          <div class="row">
+            <div class="tile py">PY</div>
+            <div>
+              <div class="tt">qr_upload.py <span class="tag">Python</span></div>
+              <div class="pp">E:\ai工作区\剪切历史板\tools\qr_upload.py</div>
+              <div class="ss">上传构建产物到 gofile，回写当前链接.txt；失败时保留旧链接</div>
+            </div>
+            <div class="sc">0.74</div>
+          </div>
+          <div class="row">
+            <div class="tile txt">SLN</div>
+            <div>
+              <div class="tt">剪切历史板.sln <span class="tag">解决方案</span></div>
+              <div class="pp">E:\ai工作区\剪切历史板\剪切历史板.sln</div>
+              <div class="ss">解决方案文件 · 12 个项目引用 · 最近构建 12-06 22:41</div>
+            </div>
+            <div class="sc">0.61</div>
+          </div>
+        </div>
+        <div class="preview">
+          <div class="pvhead">
+            <div class="pvtitle">make_card.py <span class="tag" style="font-size:10.5px;color:#9a9c9f;font-weight:400">Python</span></div>
+            <div class="pvpath">E:\ai工作区\剪切历史板\share\make_card.py</div>
+            <div class="pvbtns">
+              <div class="btn primary">打开</div>
+              <div class="btn">打开所在文件夹</div>
+            </div>
+          </div>
+          <div class="code">
+            <div class="line"><span class="ln">1</span><span class="cd">import qrcode</span></div>
+            <div class="line"><span class="ln">2</span><span class="cd">from pathlib import Path</span></div>
+            <div class="line"><span class="ln">3</span><span class="cd"></span></div>
+            <div class="line hi"><span class="ln">4</span><span class="cd">link = Path("当前链接.txt").read_text(encoding="utf-8").lstrip("\ufeff")</span></div>
+            <div class="line hi"><span class="ln">5</span><span class="cd">qr = qrcode.QRCode(border=4, box_size=10)  # 静区 ≥ 4 模块</span></div>
+            <div class="line"><span class="ln">6</span><span class="cd">qr.add_data(link)</span></div>
+            <div class="line"><span class="ln">7</span><span class="cd">img = qr.make_image(fill_color="#111", back_color="#fff")</span></div>
+            <div class="line"><span class="ln">8</span><span class="cd">img.save("二维码.png")</span></div>
+          </div>
+          <div class="pvmeta">
+            <div><div class="mlabel">大小</div><div class="mvalue">12.4 KB</div></div>
+            <div><div class="mlabel">修改时间</div><div class="mvalue">12-06 22:41</div></div>
+            <div><div class="mlabel">匹配</div><div class="mvalue">4 处 · 相似度 0.93</div></div>
+            <div><div class="mlabel">类型</div><div class="mvalue">Python 源码</div></div>
+          </div>
+          <div class="pvfoot">
+            <svg class="lock" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            已建立索引 · 内容来自本地文件，未上传
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

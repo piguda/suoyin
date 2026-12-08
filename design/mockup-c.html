@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>mockup-c · 首次设置</title>
+<style>
+:root{
+  --win:#fbfaf6; --line:#e7e4da; --text:#1a1b1e; --sub:#6f7277; --faint:#9a9c9f;
+  --accent:#0e7c66; --accent-soft:#e6f4ee; --mark:#c9ecdf;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  display:grid;place-items:center;
+  background:radial-gradient(120% 100% at 15% 0%, #f7f6f1 0%, #e6e3da 45%, #dcd8cd 100%);
+  font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--text);
+}
+.win{width:940px;border-radius:16px;overflow:hidden;background:var(--win);border:1px solid #d9d5ca;
+  box-shadow:0 40px 90px -30px rgba(60,50,30,.45), 0 1px 0 #fff inset;}
+.titlebar{height:40px;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--line)}
+.logo{width:18px;height:18px;border-radius:5px;background:linear-gradient(145deg,#14957b,#0a5f4d);display:grid;place-items:center;color:#fff;font:700 10px/1 "Microsoft YaHei UI"}
+.appname{font-size:12.5px;font-weight:600}
+.tag{font-size:10.5px;color:var(--faint);background:#f2f0e9;border-radius:999px;padding:2px 8px}
+.wbtns{margin-left:auto;display:flex;gap:2px}
+.wbtn{width:36px;height:28px;display:grid;place-items:center;border-radius:6px;color:#77786f}
+.wbtn svg{width:10px;height:10px}
+.content{padding:22px 26px 18px}
+.h1{font-size:20px;font-weight:650;letter-spacing:.2px}
+.sub{font-size:12.5px;color:var(--sub);margin-top:5px}
+.sec{display:grid;grid-template-columns:30px 1fr;gap:12px;margin-top:20px}
+.num{width:24px;height:24px;border-radius:50%;border:1px solid #d8d4c8;display:grid;place-items:center;
+  font:600 10.5px "Cascadia Code",Consolas,monospace;color:var(--accent);margin-top:1px}
+.sec h2{font-size:13px;font-weight:600}
+.sec .desc{font-size:11px;color:var(--faint);margin-top:2px}
+.chips{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.folder{display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border:1px solid var(--line);background:#fff;border-radius:8px;font-size:12px;color:#3f4145}
+.folder .cnt{font-size:10.5px;color:var(--faint);font-family:"Cascadia Code",Consolas,monospace}
+.folder .x{color:#b3b4ab;font-size:12px;margin-left:2px}
+.folder.add{border-style:dashed;color:var(--accent);background:transparent}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.opt{border:1px solid var(--line);border-radius:11px;padding:12px 13px;background:#fff}
+.opt.on{border-color:var(--accent);background:#f2faf6;box-shadow:inset 0 0 0 1px rgba(14,124,102,.25)}
+.opt .top{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600}
+.radio{width:13px;height:13px;border-radius:50%;border:1.5px solid #c9c6ba;flex:none}
+.opt.on .radio{border-color:var(--accent);background:radial-gradient(circle at center, var(--accent) 0 3px, #fff 3.5px)}
+.badge{margin-left:auto;font-size:9.5px;color:#0a5f4d;background:var(--mark);border-radius:999px;padding:1px 6px}
+.opt .d{font-size:11px;color:var(--sub);margin-top:6px;line-height:1.45}
+.excl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ex{height:26px;display:flex;align-items:center;gap:6px;padding:0 9px;border-radius:7px;background:#f3f1ea;font:11px "Cascadia Code",Consolas,monospace;color:#6d6f66}
+.ex span{color:#b3b4ab}
+.note{font-size:10.5px;color:var(--faint);margin-top:8px}
+.privacy{display:flex;align-items:center;gap:10px;background:var(--accent-soft);border:1px solid #d5ebe1;border-radius:10px;padding:10px 14px;margin-top:20px;font-size:11.5px;color:#31564b}
+.privacy svg{flex:none;color:var(--accent)}
+.foot{display:flex;align-items:center;gap:16px;padding:14px 26px 16px;border-top:1px solid var(--line);margin-top:16px}
+.stat{font-size:11px;color:var(--faint)}
+.stat b{color:#3f4145;font-weight:600}
+.actions{margin-left:auto;display:flex;gap:9px}
+.btn{height:34px;padding:0 16px;border-radius:8px;font-size:12.5px;display:flex;align-items:center;border:1px solid var(--line);background:#fff;color:#4a4c50}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:500;padding:0 18px}
+</style>
+</head>
+<body>
+<div class="win">
+  <div class="titlebar">
+    <div class="logo">索</div>
+    <div class="appname">索引本</div>
+    <div class="tag">首次设置</div>
+    <div class="wbtns">
+      <div class="wbtn"><svg viewBox="0 0 10 10"><path d="M2 5h6" stroke="currentColor" stroke-width="1.2"/></svg></div>
+      <div class="wbtn"><svg viewBox="0 0 10 10"><rect x="2" y="2" width="6" height="6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></div>
+      <div class="wbtn"><svg viewBox="0 0 10 10"><path d="M2 2l6 6M8 2l-6 6" stroke="currentColor" stroke-width="1.2"/></svg></div>
+    </div>
+  </div>
+  <div class="content">
+    <div class="h1">建立本地索引</div>
+    <div class="sub">选好文件夹，泡杯茶的功夫，以后用嘴找文件。</div>
+
+    <div class="sec">
+      <div class="num">01</div>
+      <div>
+        <h2>索引这些文件夹</h2>
+        <div class="desc">可按需增删，之后随时能改</div>
+        <div class="chips">
+          <div class="folder"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8b8d86" stroke-width="1.8"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></svg>E:\ai工作区<span class="cnt">8.2k</span><span class="x">×</span></div>
+          <div class="folder"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8b8d86" stroke-width="1.8"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></svg>E:\文档<span class="cnt">41.3k</span><span class="x">×</span></div>
+          <div class="folder"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8b8d86" stroke-width="1.8"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></svg>D:\下载<span class="cnt">2.1k</span><span class="x">×</span></div>
+          <div class="folder add">+ 添加文件夹</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="num">02</div>
+      <div>
+        <h2>索引内容</h2>
+        <div class="desc">越往后越准，也越慢；可以先用中间档跑起来</div>
+        <div class="opts">
+          <div class="opt">
+            <div class="top"><span class="radio"></span>仅文件名</div>
+            <div class="d">只记路径和名称，几秒建完。适合先试试手感。</div>
+          </div>
+          <div class="opt on">
+            <div class="top"><span class="radio"></span>文本与文档<span class="badge">推荐</span></div>
+            <div class="d">代码、Office、PDF 抽正文后建索引，搜“意思”。</div>
+          </div>
+          <div class="opt">
+            <div class="top"><span class="radio"></span>含扫描件</div>
+            <div class="d">额外对图片做 OCR，能搜图里的字，耗时更长。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="num">03</div>
+      <div>
+        <h2>自动排除</h2>
+        <div class="chips excl">
+          <div class="ex">node_modules <span>×</span></div>
+          <div class="ex">.git <span>×</span></div>
+          <div class="ex">C:\Windows <span>×</span></div>
+          <div class="ex">$RECYCLE.BIN <span>×</span></div>
+          <div class="ex">*.tmp <span>×</span></div>
+        </div>
+        <div class="note">默认跳过系统目录和开发缓存；之后可在设置里编辑。</div>
+      </div>
+    </div>
+
+    <div class="privacy">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      所有文本、向量和索引都只存在本机，不联网、不上传。断网也能搜。
+    </div>
+  </div>
+  <div class="foot">
+    <div class="stat">预计 <b>12,847 个文件</b> · <b>约 3 分钟</b> · 索引约 <b>410 MB</b></div>
+    <div class="actions">
+      <div class="btn">稍后再说</div>
+      <div class="btn primary">开始建立索引</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

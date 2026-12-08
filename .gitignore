@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+.suoyin/
+.test-tmp/
+.bench/
+.edge-profile/
+shot-ui.png
+
+# è¯„æµ‹/åµŒå…¥å®žéªŒäº§ç‰©
+.eval/
+.hf/
+vendor/
+.piptmp/
+.pipcache/
+install.log
+eval_run.log
+eval_cosine.log
+eval_bge.log
+eval_bge2.log
+
+# É³Ïä/ÁÙÊ±²úÎï
+tools/sandbox_temp/
+

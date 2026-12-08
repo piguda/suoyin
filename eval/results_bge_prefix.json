@@ -1,0 +1,943 @@
+{
+  "pure_cosine": false,
+  "generated_at": "2026-12-07 19:04:12",
+  "queries": [
+    {
+      "id": "s01",
+      "category": "semantic",
+      "query": "为什么音乐生成这种长任务不能卡在网页请求里等",
+      "target": "03_系统架构与技术决策.docx",
+      "witness": "不占用同步 HTTP 请求线程"
+    },
+    {
+      "id": "s02",
+      "category": "semantic",
+      "query": "几百兆的音频文件应该存在哪里，数据库里只保留什么",
+      "target": "03_系统架构与技术决策.docx",
+      "witness": "大音频放对象存储"
+    },
+    {
+      "id": "s03",
+      "category": "semantic",
+      "query": "用户连续点两下生成按钮，怎么保证不会扣两次额度",
+      "target": "04_数据模型与API合约.docx",
+      "witness": "Idempotency-Key"
+    },
+    {
+      "id": "s04",
+      "category": "semantic",
+      "query": "余额不够的时候接口该返回什么错误",
+      "target": "04_数据模型与API合约.docx",
+      "witness": "INSUFFICIENT_CREDITS"
+    },
+    {
+      "id": "s05",
+      "category": "semantic",
+      "query": "AI 想改项目之前，要先拿出什么给用户看",
+      "target": "05_AI_Agent与音乐工作流.docx",
+      "witness": "confirmation_token"
+    },
+    {
+      "id": "s06",
+      "category": "semantic",
+      "query": "哪些工具动作必须等用户点了确认才能落地",
+      "target": "05_AI_Agent与音乐工作流.docx",
+      "witness": "apply_edit_plan"
+    },
+    {
+      "id": "s07",
+      "category": "semantic",
+      "query": "迭代节奏定多久，每个任务要写清什么",
+      "target": "07_交付路线图与工程任务拆分.docx",
+      "witness": "2 周 Sprint"
+    },
+    {
+      "id": "s08",
+      "category": "semantic",
+      "query": "最开始那一阶段只做验证，要交付什么",
+      "target": "07_交付路线图与工程任务拆分.docx",
+      "witness": "Phase 0"
+    },
+    {
+      "id": "s09",
+      "category": "semantic",
+      "query": "首页打开得多快才算达标",
+      "target": "01_产品需求规格书_PRD.docx",
+      "witness": "项目首屏"
+    },
+    {
+      "id": "s10",
+      "category": "semantic",
+      "query": "哪些事情这一版明确不做",
+      "target": "01_产品需求规格书_PRD.docx",
+      "witness": "MVP 非目标"
+    },
+    {
+      "id": "s11",
+      "category": "semantic",
+      "query": "深色底和金色强调分别是哪个色值",
+      "target": "02_UX与界面规格.docx",
+      "witness": "设计稿至少覆盖 Desktop"
+    },
+    {
+      "id": "s12",
+      "category": "semantic",
+      "query": "设计稿要按哪几个屏幕宽度出",
+      "target": "02_UX与界面规格.docx",
+      "witness": "1440px"
+    },
+    {
+      "id": "s13",
+      "category": "semantic",
+      "query": "上线前必须全部通过的检查项",
+      "target": "06_测试与验收计划.docx",
+      "witness": "所有 P0 验收用例通过"
+    },
+    {
+      "id": "s14",
+      "category": "semantic",
+      "query": "回调重复到达会不会重复记账",
+      "target": "06_测试与验收计划.docx",
+      "witness": "TC-008"
+    },
+    {
+      "id": "s15",
+      "category": "semantic",
+      "query": "有人把可执行文件改成图片后缀上传怎么处理",
+      "target": "06_测试与验收计划.docx",
+      "witness": "伪造 MIME"
+    },
+    {
+      "id": "s16",
+      "category": "semantic",
+      "query": "模仿别人声音的功能有什么前置条件",
+      "target": "08_安全版权与运营基线.docx",
+      "witness": "撤回机制"
+    },
+    {
+      "id": "s17",
+      "category": "semantic",
+      "query": "服务端日志里能不能保存完整的用户输入内容",
+      "target": "08_安全版权与运营基线.docx",
+      "witness": "不记录完整歌词"
+    },
+    {
+      "id": "s18",
+      "category": "semantic",
+      "query": "给自动写代码的助手定的那些规矩",
+      "target": "00_开发交付包总说明.docx",
+      "witness": "给 AI 编程 Agent 的总指令"
+    },
+    {
+      "id": "s19",
+      "category": "semantic",
+      "query": "呼出历史面板用的是哪组按键",
+      "target": "README.md",
+      "witness": "Ctrl+Shift+V"
+    },
+    {
+      "id": "s20",
+      "category": "semantic",
+      "query": "目标机器没装中文字体会不会变方块",
+      "target": "README.md",
+      "witness": "思源黑体"
+    },
+    {
+      "id": "s21",
+      "category": "semantic",
+      "query": "开机自启注册失败时程序会怎么表现",
+      "target": "README.md",
+      "witness": "假装成功"
+    },
+    {
+      "id": "s22",
+      "category": "semantic",
+      "query": "同一条内容复制两次会不会存两条",
+      "target": "HistoryStore.cs",
+      "witness": "SHA256"
+    },
+    {
+      "id": "s23",
+      "category": "semantic",
+      "query": "监听系统剪贴板变化的那个组件",
+      "target": "ClipboardWatcher.cs",
+      "witness": "class ClipboardWatcher"
+    },
+    {
+      "id": "s24",
+      "category": "semantic",
+      "query": "开机启动项是怎么写进系统的",
+      "target": "AutoStart.cs",
+      "witness": "ShellLinkObject"
+    },
+    {
+      "id": "s25",
+      "category": "semantic",
+      "query": "查看全文窗口里的文本控件和滚动条",
+      "target": "TextDetailForm.cs",
+      "witness": "DetailTextBox"
+    },
+    {
+      "id": "s26",
+      "category": "semantic",
+      "query": "二维码里混进看不见的字符会怎样",
+      "target": "qr_bom.md",
+      "witness": "qrcode.QRCode"
+    },
+    {
+      "id": "s27",
+      "category": "semantic",
+      "query": "容器部署上线后发现有问题怎么退回上一版",
+      "target": "deploy_docker.md",
+      "witness": "回滚就是"
+    },
+    {
+      "id": "s28",
+      "category": "semantic",
+      "query": "发票开票名称写错了会怎样",
+      "target": "expense_rules.txt",
+      "witness": "抬头必须是公司全称"
+    },
+    {
+      "id": "s29",
+      "category": "semantic",
+      "query": "想统计接口耗时的分位数该怎么写",
+      "target": "parse_json.py",
+      "witness": "duration_ms"
+    },
+    {
+      "id": "s30",
+      "category": "semantic",
+      "query": "为什么只做子串搜索不够用",
+      "target": "english_notes.md",
+      "witness": "Substring matching"
+    },
+    {
+      "id": "s31",
+      "category": "semantic",
+      "query": "验收里要求目标命中前三名的比例",
+      "target": "requirements.docx",
+      "witness": "前三名"
+    },
+    {
+      "id": "l01",
+      "category": "lexical",
+      "query": "TC-008 重复回调",
+      "target": "06_测试与验收计划.docx",
+      "witness": "TC-008"
+    },
+    {
+      "id": "l02",
+      "category": "lexical",
+      "query": "Idempotency-Key 幂等",
+      "target": "04_数据模型与API合约.docx",
+      "witness": "Idempotency-Key"
+    },
+    {
+      "id": "l03",
+      "category": "lexical",
+      "query": "Confirmation_token 过期",
+      "target": "05_AI_Agent与音乐工作流.docx",
+      "witness": "confirmation_token"
+    },
+    {
+      "id": "l04",
+      "category": "lexical",
+      "query": "Provider Adapter 供应商能力映射",
+      "target": "03_系统架构与技术决策.docx",
+      "witness": "Provider capability manifest"
+    },
+    {
+      "id": "l05",
+      "category": "lexical",
+      "query": "Champagne 品牌强调色",
+      "target": "02_UX与界面规格.docx",
+      "witness": "设计稿至少覆盖 Desktop"
+    },
+    {
+      "id": "l06",
+      "category": "lexical",
+      "query": "Definition of Ready",
+      "target": "07_交付路线图与工程任务拆分.docx",
+      "witness": "Definition of Ready"
+    },
+    {
+      "id": "l07",
+      "category": "lexical",
+      "query": "声音克隆 授权 滥用",
+      "target": "08_安全版权与运营基线.docx",
+      "witness": "撤回机制"
+    },
+    {
+      "id": "l08",
+      "category": "lexical",
+      "query": "ClipboardWatcher 消息循环",
+      "target": "ClipboardWatcher.cs",
+      "witness": "class ClipboardWatcher"
+    },
+    {
+      "id": "l09",
+      "category": "lexical",
+      "query": "IShellLinkW 快捷方式",
+      "target": "AutoStart.cs",
+      "witness": "ShellLinkObject"
+    },
+    {
+      "id": "l10",
+      "category": "lexical",
+      "query": "Noto Sans SC 内嵌字体",
+      "target": "README.md",
+      "witness": "思源黑体"
+    },
+    {
+      "id": "l11",
+      "category": "lexical",
+      "query": "autostart-launch.vbs wscript",
+      "target": "AutoStart.cs",
+      "witness": "LauncherFileName"
+    },
+    {
+      "id": "l12",
+      "category": "lexical",
+      "query": "Qwen3-Embedding-0.6B 维度",
+      "target": "english_notes.md",
+      "witness": "Qwen3-Embedding-0.6B"
+    },
+    {
+      "id": "l13",
+      "category": "lexical",
+      "query": "docker run --restart unless-stopped",
+      "target": "deploy_docker.md",
+      "witness": "unless-stopped"
+    },
+    {
+      "id": "l14",
+      "category": "lexical",
+      "query": "跨年发票 关账",
+      "target": "expense_rules.txt",
+      "witness": "跨年发票"
+    },
+    {
+      "id": "l15",
+      "category": "lexical",
+      "query": "quiet zone border 静区 4 模块",
+      "target": "qr_bom.md",
+      "witness": "border=4"
+    }
+  ],
+  "results": [
+    {
+      "spec": "st:BAAI/bge-small-zh-v1.5",
+      "embedder": "st",
+      "dim": 512,
+      "files": 26,
+      "chunks": 326,
+      "index_seconds": 0.0,
+      "recall@1": 0.5435,
+      "recall@3": 0.6522,
+      "recall@5": 0.6957,
+      "mrr@10": 0.6301,
+      "median_latency_ms": 21.9,
+      "per_query": [
+        {
+          "id": "s01",
+          "query": "为什么音乐生成这种长任务不能卡在网页请求里等",
+          "target": "03_系统架构与技术决策.docx",
+          "rank": 6,
+          "top5": [
+            "01_产品需求规格书_PRD.docx",
+            "08_安全版权与运营基线.docx",
+            "02_UX与界面规格.docx",
+            "README.md",
+            "04_数据模型与API合约.docx"
+          ]
+        },
+        {
+          "id": "s02",
+          "query": "几百兆的音频文件应该存在哪里，数据库里只保留什么",
+          "target": "03_系统架构与技术决策.docx",
+          "rank": 8,
+          "top5": [
+            "requirements.docx",
+            "README.md",
+            "08_安全版权与运营基线.docx",
+            "SettingsForm.cs",
+            "00_开发交付包总说明.docx"
+          ]
+        },
+        {
+          "id": "s03",
+          "query": "用户连续点两下生成按钮，怎么保证不会扣两次额度",
+          "target": "04_数据模型与API合约.docx",
+          "rank": null,
+          "top5": [
+            "README.md",
+            "ClipboardWatcher.cs",
+            "02_UX与界面规格.docx",
+            "README.md",
+            "06_测试与验收计划.docx"
+          ]
+        },
+        {
+          "id": "s04",
+          "query": "余额不够的时候接口该返回什么错误",
+          "target": "04_数据模型与API合约.docx",
+          "rank": 1,
+          "top5": [
+            "04_数据模型与API合约.docx",
+            "04_数据模型与API合约.docx",
+            "parse_json.py",
+            "SettingsForm.cs",
+            "05_AI_Agent与音乐工作流.docx"
+          ]
+        },
+        {
+          "id": "s05",
+          "query": "AI 想改项目之前，要先拿出什么给用户看",
+          "target": "05_AI_Agent与音乐工作流.docx",
+          "rank": 7,
+          "top5": [
+            "00_开发交付包总说明.docx",
+            "01_产品需求规格书_PRD.docx",
+            "00_开发交付包总说明.docx",
+            "01_产品需求规格书_PRD.docx",
+            "02_UX与界面规格.docx"
+          ]
+        },
+        {
+          "id": "s06",
+          "query": "哪些工具动作必须等用户点了确认才能落地",
+          "target": "05_AI_Agent与音乐工作流.docx",
+          "rank": 1,
+          "top5": [
+            "05_AI_Agent与音乐工作流.docx",
+            "README.md",
+            "GlassSurface.cs",
+            "05_AI_Agent与音乐工作流.docx",
+            "02_UX与界面规格.docx"
+          ]
+        },
+        {
+          "id": "s07",
+          "query": "迭代节奏定多久，每个任务要写清什么",
+          "target": "07_交付路线图与工程任务拆分.docx",
+          "rank": 2,
+          "top5": [
+            "01_产品需求规格书_PRD.docx",
+            "07_交付路线图与工程任务拆分.docx",
+            "00_开发交付包总说明.docx",
+            "01_产品需求规格书_PRD.docx",
+            "02_UX与界面规格.docx"
+          ]
+        },
+        {
+          "id": "s08",
+          "query": "最开始那一阶段只做验证，要交付什么",
+          "target": "07_交付路线图与工程任务拆分.docx",
+          "rank": 1,
+          "top5": [
+            "07_交付路线图与工程任务拆分.docx",
+            "00_开发交付包总说明.docx",
+            "06_测试与验收计划.docx",
+            "07_交付路线图与工程任务拆分.docx",
+            "02_UX与界面规格.docx"
+          ]
+        },
+        {
+          "id": "s09",
+          "query": "首页打开得多快才算达标",
+          "target": "01_产品需求规格书_PRD.docx",
+          "rank": 7,
+          "top5": [
+            "README.md",
+            "README.md",
+            "02_UX与界面规格.docx",
+            "requirements.docx",
+            "english_notes.md"
+          ]
+        },
+        {
+          "id": "s10",
+          "query": "哪些事情这一版明确不做",
+          "target": "01_产品需求规格书_PRD.docx",
+          "rank": null,
+          "top5": [
+            "06_测试与验收计划.docx",
+            "ClipboardWatcher.cs",
+            "TextDetailForm.cs",
+            "TextDetailForm.cs",
+            "meeting_notes.md"
+          ]
+        },
+        {
+          "id": "s11",
+          "query": "深色底和金色强调分别是哪个色值",
+          "target": "02_UX与界面规格.docx",
+          "rank": null,
+          "top5": [
+            "GlassSurface.cs",
+            "Theme.cs",
+            "Theme.cs",
+            "README.md",
+            "GlassSurface.cs"
+          ]
+        },
+        {
+          "id": "s12",
+          "query": "设计稿要按哪几个屏幕宽度出",
+          "target": "02_UX与界面规格.docx",
+          "rank": 4,
+          "top5": [
+            "README.md",
+            "README.md",
+            "README.md",
+            "02_UX与界面规格.docx",
+            "README.md"
+          ]
+        },
+        {
+          "id": "s13",
+          "query": "上线前必须全部通过的检查项",
+          "target": "06_测试与验收计划.docx",
+          "rank": 6,
+          "top5": [
+            "00_开发交付包总说明.docx",
+            "04_数据模型与API合约.docx",
+            "08_安全版权与运营基线.docx",
+            "07_交付路线图与工程任务拆分.docx",
+            "08_安全版权与运营基线.docx"
+          ]
+        },
+        {
+          "id": "s14",
+          "query": "回调重复到达会不会重复记账",
+          "target": "06_测试与验收计划.docx",
+          "rank": 1,
+          "top5": [
+            "06_测试与验收计划.docx",
+            "01_产品需求规格书_PRD.docx",
+            "05_AI_Agent与音乐工作流.docx",
+            "04_数据模型与API合约.docx",
+            "02_UX与界面规格.docx"
+          ]
+        },
+        {
+          "id": "s15",
+          "query": "有人把可执行文件改成图片后缀上传怎么处理",
+          "target": "06_测试与验收计划.docx",
+          "rank": null,
+          "top5": [
+            "HistoryStore.cs",
+            "README.md",
+            "HistoryStore.cs",
+            "HistoryStore.cs",
+            "ClipboardWatcher.cs"
+          ]
+        },
+        {
+          "id": "s16",
+          "query": "模仿别人声音的功能有什么前置条件",
+          "target": "08_安全版权与运营基线.docx",
+          "rank": 1,
+          "top5": [
+            "08_安全版权与运营基线.docx",
+            "01_产品需求规格书_PRD.docx",
+            "08_安全版权与运营基线.docx",
+            "02_UX与界面规格.docx",
+            "00_开发交付包总说明.docx"
+          ]
+        },
+        {
+          "id": "s17",
+          "query": "服务端日志里能不能保存完整的用户输入内容",
+          "target": "08_安全版权与运营基线.docx",
+          "rank": 8,
+          "top5": [
+            "01_产品需求规格书_PRD.docx",
+            "README.md",
+            "meeting_notes.md",
+            "parse_json.py",
+            "deploy_docker.md"
+          ]
+        },
+        {
+          "id": "s18",
+          "query": "给自动写代码的助手定的那些规矩",
+          "target": "00_开发交付包总说明.docx",
+          "rank": 6,
+          "top5": [
+            "README.md",
+            "AutoStart.cs",
+            "SettingsForm.cs",
+            "AutoStart.cs",
+            "README.md"
+          ]
+        },
+        {
+          "id": "s19",
+          "query": "呼出历史面板用的是哪组按键",
+          "target": "README.md",
+          "rank": 1,
+          "top5": [
+            "README.md",
+            "README.md",
+            "README.md",
+            "README.md",
+            "README.md"
+          ]
+        },
+        {
+          "id": "s20",
+          "query": "目标机器没装中文字体会不会变方块",
+          "target": "README.md",
+          "rank": 1,
+          "top5": [
+            "README.md",
+            "README.md",
+            "02_UX与界面规格.docx",
+            "README.md",
+            "02_UX与界面规格.docx"
+          ]
+        },
+        {
+          "id": "s21",
+          "query": "开机自启注册失败时程序会怎么表现",
+          "target": "README.md",
+          "rank": 1,
+          "top5": [
+            "README.md",
+            "README.md",
+            "AutoStart.cs",
+            "README.md",
+            "README.md"
+          ]
+        },
+        {
+          "id": "s22",
+          "query": "同一条内容复制两次会不会存两条",
+          "target": "HistoryStore.cs",
+          "rank": null,
+          "top5": [
+            "README.md",
+            "README.md",
+            "README.md",
+            "README.md",
+            "README.md"
+          ]
+        },
+        {
+          "id": "s23",
+          "query": "监听系统剪贴板变化的那个组件",
+          "target": "ClipboardWatcher.cs",
+          "rank": 5,
+          "top5": [
+            "README.md",
+            "README.md",
+            "README.md",
+            "README.md",
+            "ClipboardWatcher.cs"
+          ]
+        },
+        {
+          "id": "s24",
+          "query": "开机启动项是怎么写进系统的",
+          "target": "AutoStart.cs",
+          "rank": 2,
+          "top5": [
+            "README.md",
+            "AutoStart.cs",
+            "AutoStart.cs",
+            "AutoStart.cs",
+            "AutoStart.cs"
+          ]
+        },
+        {
+          "id": "s25",
+          "query": "查看全文窗口里的文本控件和滚动条",
+          "target": "TextDetailForm.cs",
+          "rank": null,
+          "top5": [
+            "README.md",
+            "README.md",
+            "README.md",
+            "README.md",
+            "README.md"
+          ]
+        },
+        {
+          "id": "s26",
+          "query": "二维码里混进看不见的字符会怎样",
+          "target": "qr_bom.md",
+          "rank": 1,
+          "top5": [
+            "qr_bom.md",
+            "AutoStart.cs",
+            "TextDetailForm.cs",
+            "TextDetailForm.cs",
+            "README.md"
+          ]
+        },
+        {
+          "id": "s27",
+          "query": "容器部署上线后发现有问题怎么退回上一版",
+          "target": "deploy_docker.md",
+          "rank": 1,
+          "top5": [
+            "deploy_docker.md",
+            "README.md",
+            "08_安全版权与运营基线.docx",
+            "README.md",
+            "README.md"
+          ]
+        },
+        {
+          "id": "s28",
+          "query": "发票开票名称写错了会怎样",
+          "target": "expense_rules.txt",
+          "rank": 1,
+          "top5": [
+            "expense_rules.txt",
+            "AutoStart.cs",
+            "04_数据模型与API合约.docx",
+            "06_测试与验收计划.docx",
+            "AutoStart.cs"
+          ]
+        },
+        {
+          "id": "s29",
+          "query": "想统计接口耗时的分位数该怎么写",
+          "target": "parse_json.py",
+          "rank": 1,
+          "top5": [
+            "parse_json.py",
+            "GlassSurface.cs",
+            "SettingsForm.cs",
+            "TextDetailForm.cs",
+            "ClipboardWatcher.cs"
+          ]
+        },
+        {
+          "id": "s30",
+          "query": "为什么只做子串搜索不够用",
+          "target": "english_notes.md",
+          "rank": 6,
+          "top5": [
+            "meeting_notes.md",
+            "README.md",
+            "requirements.docx",
+            "GlassSurface.cs",
+            "README.md"
+          ]
+        },
+        {
+          "id": "s31",
+          "query": "验收里要求目标命中前三名的比例",
+          "target": "requirements.docx",
+          "rank": 1,
+          "top5": [
+            "requirements.docx",
+            "06_测试与验收计划.docx",
+            "01_产品需求规格书_PRD.docx",
+            "05_AI_Agent与音乐工作流.docx",
+            "06_测试与验收计划.docx"
+          ]
+        },
+        {
+          "id": "l01",
+          "query": "TC-008 重复回调",
+          "target": "06_测试与验收计划.docx",
+          "rank": 1,
+          "top5": [
+            "06_测试与验收计划.docx",
+            "GlassSurface.cs",
+            "01_产品需求规格书_PRD.docx",
+            "05_AI_Agent与音乐工作流.docx",
+            "04_数据模型与API合约.docx"
+          ]
+        },
+        {
+          "id": "l02",
+          "query": "Idempotency-Key 幂等",
+          "target": "04_数据模型与API合约.docx",
+          "rank": 2,
+          "top5": [
+            "01_产品需求规格书_PRD.docx",
+            "04_数据模型与API合约.docx",
+            "07_交付路线图与工程任务拆分.docx",
+            "04_数据模型与API合约.docx",
+            "TextDetailForm.cs"
+          ]
+        },
+        {
+          "id": "l03",
+          "query": "Confirmation_token 过期",
+          "target": "05_AI_Agent与音乐工作流.docx",
+          "rank": 1,
+          "top5": [
+            "05_AI_Agent与音乐工作流.docx",
+            "04_数据模型与API合约.docx",
+            "07_交付路线图与工程任务拆分.docx",
+            "Theme.cs",
+            "SettingsForm.cs"
+          ]
+        },
+        {
+          "id": "l04",
+          "query": "Provider Adapter 供应商能力映射",
+          "target": "03_系统架构与技术决策.docx",
+          "rank": 2,
+          "top5": [
+            "01_产品需求规格书_PRD.docx",
+            "03_系统架构与技术决策.docx",
+            "07_交付路线图与工程任务拆分.docx",
+            "00_开发交付包总说明.docx",
+            "00_开发交付包总说明.docx"
+          ]
+        },
+        {
+          "id": "l05",
+          "query": "Champagne 品牌强调色",
+          "target": "02_UX与界面规格.docx",
+          "rank": 1,
+          "top5": [
+            "02_UX与界面规格.docx",
+            "README.md",
+            "GlassSurface.cs",
+            "Theme.cs",
+            "Theme.cs"
+          ]
+        },
+        {
+          "id": "l06",
+          "query": "Definition of Ready",
+          "target": "07_交付路线图与工程任务拆分.docx",
+          "rank": 1,
+          "top5": [
+            "07_交付路线图与工程任务拆分.docx",
+            "07_交付路线图与工程任务拆分.docx",
+            "TextDetailForm.cs",
+            "HistoryStore.cs",
+            "TextDetailForm.cs"
+          ]
+        },
+        {
+          "id": "l07",
+          "query": "声音克隆 授权 滥用",
+          "target": "08_安全版权与运营基线.docx",
+          "rank": 1,
+          "top5": [
+            "08_安全版权与运营基线.docx",
+            "05_AI_Agent与音乐工作流.docx",
+            "08_安全版权与运营基线.docx",
+            "01_产品需求规格书_PRD.docx",
+            "02_UX与界面规格.docx"
+          ]
+        },
+        {
+          "id": "l08",
+          "query": "ClipboardWatcher 消息循环",
+          "target": "ClipboardWatcher.cs",
+          "rank": 1,
+          "top5": [
+            "ClipboardWatcher.cs",
+            "ClipboardWatcher.cs",
+            "README.md",
+            "SettingsForm.cs",
+            "SettingsForm.cs"
+          ]
+        },
+        {
+          "id": "l09",
+          "query": "IShellLinkW 快捷方式",
+          "target": "AutoStart.cs",
+          "rank": 1,
+          "top5": [
+            "AutoStart.cs",
+            "AutoStart.cs",
+            "AutoStart.cs",
+            "README.md",
+            "AutoStart.cs"
+          ]
+        },
+        {
+          "id": "l10",
+          "query": "Noto Sans SC 内嵌字体",
+          "target": "README.md",
+          "rank": 1,
+          "top5": [
+            "README.md",
+            "README.md",
+            "TextDetailForm.cs",
+            "SettingsForm.cs",
+            "SearchPanel.cs"
+          ]
+        },
+        {
+          "id": "l11",
+          "query": "autostart-launch.vbs wscript",
+          "target": "AutoStart.cs",
+          "rank": 3,
+          "top5": [
+            "README.md",
+            "README.md",
+            "AutoStart.cs",
+            "AutoStart.cs",
+            "AutoStart.cs"
+          ]
+        },
+        {
+          "id": "l12",
+          "query": "Qwen3-Embedding-0.6B 维度",
+          "target": "english_notes.md",
+          "rank": 1,
+          "top5": [
+            "english_notes.md",
+            "qr_bom.md",
+            "06_测试与验收计划.docx",
+            "TextDetailForm.cs",
+            "GlassSurface.cs"
+          ]
+        },
+        {
+          "id": "l13",
+          "query": "docker run --restart unless-stopped",
+          "target": "deploy_docker.md",
+          "rank": 1,
+          "top5": [
+            "deploy_docker.md",
+            "AutoStart.cs",
+            "AutoStart.cs",
+            "AutoStart.cs",
+            "README.md"
+          ]
+        },
+        {
+          "id": "l14",
+          "query": "跨年发票 关账",
+          "target": "expense_rules.txt",
+          "rank": 1,
+          "top5": [
+            "expense_rules.txt",
+            "Theme.cs",
+            "06_测试与验收计划.docx",
+            "SettingsForm.cs",
+            "04_数据模型与API合约.docx"
+          ]
+        },
+        {
+          "id": "l15",
+          "query": "quiet zone border 静区 4 模块",
+          "target": "qr_bom.md",
+          "rank": 1,
+          "top5": [
+            "qr_bom.md",
+            "TextDetailForm.cs",
+            "TextDetailForm.cs",
+            "worklog.csv",
+            "GlassSurface.cs"
+          ]
+        }
+      ]
+    }
+  ]
+}

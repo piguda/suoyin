@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "suoyin"
+version = "0.1.0"
+description = "索引本 · 本地文件语义搜索（Python 原型）"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "索引本" }]
+dependencies = []
+
+[project.optional-dependencies]
+fast = ["numpy>=1.26"]
+semantic = ["numpy>=1.26", "sentence-transformers>=3.0"]
+pdf = ["pypdf>=4.0"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+suoyin = "suoyin.cli:main"
+
+[tool.setuptools]
+packages = ["suoyin"]
